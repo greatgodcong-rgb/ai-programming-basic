@@ -5,35 +5,21 @@
 #- lowest()メソッドで最低点を返す。
 #- introduce()メソッドで名前と平均点を表示する。
 
-class Student:
-    def __init__(self, name, scores):
+class Student():
+    def __init__(self,name,score):
         self.name = name
-        self.scores = scores
-
+        self.score = score
     def average(self):
-        if not self.scores:
-            return 0
-        return sum(self.scores) / len(self.scores)
-
+        ave = sum(self.score)/len(self.score)
+        return ave
     def highest(self):
-        if not self.scores:
-            return None
-        return max(self.scores)
-
+            return max(self.score)
     def lowest(self):
-        if not self.scores:
-            return None
-        return min(self.scores)
-
+            return min(self.score)
     def introduce(self):
-        avg = self.average()
-        print(f"名前: {self.name}、平均点: {avg:.1f}点")
-
-
-# --- 実行例 ---
-student1 = Student("田中太郎", [80, 92, 75, 88])
-
-print("平均点:", student1.average())  # 83.75
-print("最高点:", student1.highest())  # 92
-print("最低点:", student1.lowest())  # 75
-student1.introduce()  # 名前: 田中太郎、平均点: 83.8点
+            print("私は",self.name,"平均点は",self.average())
+li = Student("li",[100,80,90])
+print("平均点:",li.average())
+print("最高点:",li.highest())
+print("最低点:",li.lowest())
+li.introduce()
