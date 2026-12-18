@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.tree import DecisionTreeClassifier
 #Irisデータセットは、アヤメの花の特徴量と品種を記録した有名なデータセットです。本課題では、データの確認、集計、可視化、簡単な考察を行います。
 #使用データ
 #Colabでは、次のコードでIrisデータセットを読み込めます。
@@ -29,12 +30,9 @@ plt.title("Scatter Plot")
 plt.savefig("Scatter.png")
 plt.show()
 #4. 品種ごとに花びらの長さのヒストグラムを作る。
-# 1. 新建一张干净的画布，避免和第 3 题的散点图叠在一起
 plt.figure()
-# 2. 用原始数据 df 按品种分组，分别画出 3 组花瓣长度的直方图
 for name, group in df.groupby("species"):
     plt.hist(group["petal length (cm)"], bins=15, alpha=0.5, label=name)
-# 3. 正确设置横纵坐标名称（字符串）和图例
 plt.xlabel("petal length (cm)")
 plt.ylabel("Count")
 plt.title("Petal Length Histogram by Species")
@@ -42,3 +40,14 @@ plt.legend()
 plt.savefig("Histogram.png")
 plt.show()
 #5. 品種を区別するうえで、どの特徴量が有用かを考察する。
+X = df[iris.feature_names]
+y = df["species"]
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X, y)
+for name, score in zip(iris.feature_names, model.feature_importances_):
+    print(f"{name:20s}: {score:.4f}")
+#学習済みモデルのテスト
+new_flower = [[5.1, 3.5, 1.4, 0.2]]
+prediction = model.predict(new_flower)
+print("预测品种:",prediction) 
+#
